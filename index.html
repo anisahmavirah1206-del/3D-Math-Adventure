@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Math Adventure</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- SAMPUL AWAL -->
+  <div id="startScreen">
+    <button id="startButton" aria-label="Mulai Permainan"></button>
+  </div>
+
+  <!-- INFORMASI PERMAINAN -->
+  <div id="hud">
+    <div id="levelInfo">
+      <div id="gameTitle">MATH ADVENTURE</div>
+      <div id="levelName">LEVEL 1 - SD</div>
+      <div id="mission">Misi: Selesaikan tantangan matematika!</div>
+      <div id="progressText">Soal 1/4</div>
+
+      <div id="question" class="hidden">
+        Jelajahi dunia dan pecahkan tantangan matematika!
+      </div>
+    </div>
+
+    <div id="score">⭐ Skor: 0</div>
+  </div>
+
+  <!-- NOTIFIKASI -->
+  <div id="message"></div>
+
+  <!-- KONTROL PEMAIN -->
+  <div id="controls">
+    <span><b>SHIFT</b> MAJU</span>
+    <span><b>← / →</b> PUTAR ARAH</span>
+    <span><b>MOUSE</b> LIHAT</span>
+    <span><b>SPACE</b> LOMPAT</span>
+    <span><b>E</b> INTERAKSI
+  </div>
+
+  <div id="buildingHint" class="hidden" role="status">Pintu gedung terbuka — masuk untuk menjelajah.</div>
+  <div id="actionHint" class="hidden" role="status">Tekan E untuk berinteraksi</div>
+
+  <!-- PERTANYAAN -->
+  <div id="interaction" class="hidden">
+    <div id="interactionText"></div>
+    <div id="answers"></div>
+  </div>
+
+  <!-- HASIL AKHIR -->
+  <div id="finish" class="hidden">
+    <h1>🏆 Math Adventure Selesai!</h1>
+    <p id="finalScore"></p>
+    <button onclick="restartGame()">Main Lagi</button>
+  </div>
+
+  <script>
+    // Handler sampul dipasang langsung oleh browser sebelum modul game dijalankan.
+    document.getElementById("startButton").addEventListener("click", function () {
+      document.getElementById("startScreen").style.display = "none";
+      window.dispatchEvent(new Event("math-adventure-start"));
+    });
+  </script>
+  <script type="module" src="game.js"></script>
+
+</body>
+</html>
